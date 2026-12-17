@@ -1,0 +1,245 @@
+<!--Saved by Quest Viva 6.2.0-beta.6-->
+<asl version="620">
+  <include ref="English.aslx" />
+  <include ref="Core.aslx" />
+  <game name="Frohe Weihnachten">
+    <gameid>6ce51fff-4a6a-449a-b3f4-fad2f5b41567</gameid>
+    <version>1.1</version>
+    <firstpublished>2026</firstpublished>
+    <subtitle>An interactive Christmas adventure</subtitle>
+    <author>K.V.</author>
+    <showtitle type="boolean">false</showtitle>
+    <category>Seasonal</category>
+    <description><![CDATA[This is a very, very short text adventure.<br/><br/>For Pertex, Christmas 2026]]></description>
+    <score type="int">0</score>
+    <showscore />
+    <stylesheet>.title-splash {
+  color: red;
+  font-size: 325%;
+  font-family: 'Times New Roman';
+}
+
+.tag-line {
+  font-size: 135%;
+  color:blue;
+}
+
+.by-line {
+  color:green;
+  font-size: 105%;
+}
+
+.semmel {
+  width: 20%;
+}
+
+[data-qv-narrow]  .semmel {
+  width: 50%;
+}</stylesheet>
+    <defaultfont>Arial, Helvetica, sans-serif</defaultfont>
+    <defaultfontsize type="int">10</defaultfontsize>
+    <interfacefont>Arial, Helvetica, sans-serif</interfacefont>
+    <interfacefontsize type="int">14</interfacefontsize>
+    <menufontsize type="int">8</menufontsize>
+    <defaultlinkforeground>Red</defaultlinkforeground>
+    <accentcolour>DarkRed</accentcolour>
+    <marginscolour type="string"></marginscolour>
+    <bordercolour>DarkGreen</bordercolour>
+    <customlocationcolour>DarkRed</customlocationcolour>
+    <customlocationtextcolour>White</customlocationtextcolour>
+    <customlocationbordercolour>DarkGreen</customlocationbordercolour>
+    <borderlesscursor type="boolean">false</borderlesscursor>
+    <paneheadingcolour>DarkRed</paneheadingcolour>
+    <paneheadingtextcolour>White</paneheadingtextcolour>
+    <underlinehyperlinks type="boolean">false</underlinehyperlinks>
+    <moves type="int">0</moves>
+    <pinnedstatusattributes type="stringlist" />
+    <maxscore type="int">25</maxscore>
+    <statusattributes type="stringdictionary">
+      <item>
+        <key>moves</key>
+        <value>Moves: !</value>
+      </item>
+    </statusattributes>
+    <cover>Cover.png</cover>
+    <start type="script">
+      IntroF
+    </start>
+    <versioncode type="int">2</versioncode>
+    <turnscript name="clocker_turnscript">
+      <enabled />
+      <script>
+        game.moves = game.moves + 1
+      </script>
+    </turnscript>
+  </game>
+  <object name="your stable">
+    <inherit name="editor_room" />
+    <usedefaultprefix type="boolean">false</usedefaultprefix>
+    <description>This stable is nice, but it's nice outside sometimes, too!</description>
+    <object name="player">
+      <inherit name="editor_object" />
+      <inherit name="editor_player" />
+    </object>
+    <object name="Pertex">
+      <inherit name="editor_object" />
+      <inherit name="namedmale" />
+      <alt type="stringlist">
+        <value>food giver</value>
+      </alt>
+      <speak><![CDATA[You speak goat-ese to the food giver. He gives you a big smile and says, {color:blue:{i:{b:"Frohe Weihnachten!!!"}}}{once:<br/><br/>You don't know what that means, but he seems so happy to say it, it makes you happy, too!}]]></speak>
+      <look>He is your food giver, and also your friend.</look>
+      <attr name="feature_usegive" type="boolean">true</attr>
+      <displayverbs type="stringlist">
+        <value>Look at</value>
+        <value>Speak to</value>
+        <value>Give gift to</value>
+      </displayverbs>
+      <listalias>Pertex (person)</listalias>
+      <give type="scriptdictionary">
+        <item key="gift"><![CDATA[
+          msg ("You give the food giver his Christmas present. He gives you the game manual in return, which you happily eat!<br/><br/>The food giver laughs and says, {color:blue:{i:{b:\"Frohe Weihnachten!!!\"}}}<br/><br/>[Your score has increased by 15.]")
+          PrintCentered ("<br/>{color:red:{b:MERRY CHRISTMAS TO ALL!!!}}<br/><br/>{b:GAME OVER}")
+          game.score = game.score + 15
+          play sound ("WEIHNA.WAV", false, false)
+          finish
+        ]]></item>
+      </give>
+    </object>
+    <exit alias="out" to="yard">
+      <inherit name="outdirection" />
+    </exit>
+  </object>
+  <object name="yard">
+    <inherit name="editor_room" />
+    <description>It is very cold and snowy out here!</description>
+    <usedefaultprefix type="boolean">false</usedefaultprefix>
+    <prefix>your</prefix>
+    <object name="snow">
+      <inherit name="editor_object" />
+      <usedefaultprefix type="boolean">false</usedefaultprefix>
+      <prefix>some</prefix>
+      <look>It is everywhere!</look>
+      <listalias>snow (object)</listalias>
+      <take type="script">
+        msg ("You eat a little snow.")
+      </take>
+    </object>
+    <exit alias="in" to="your stable">
+      <inherit name="indirection" />
+      <scenery />
+    </exit>
+    <exit alias="north" to="field">
+      <inherit name="northdirection" />
+    </exit>
+    <exit name="stable" to="your stable">
+      <prefix>in to</prefix>
+      <listalias>stable (place)</listalias>
+    </exit>
+  </object>
+  <object name="field">
+    <inherit name="editor_room" />
+    <description>This is the field where you like to hide things sometimes.</description>
+    <usedefaultprefix type="boolean">false</usedefaultprefix>
+    <prefix>the</prefix>
+    <object name="fir tree">
+      <inherit name="editor_object" />
+      <listalias>tree (object)</listalias>
+      <look type="script"><![CDATA[
+        msg ("A nice, big fir. Perfect to hide things under!")
+        if (not gift.hasbeenmoved) {
+          msg ("<br/>You see the {object:gift} for the food giver under the tree. You pick it up.")
+          AddToInventory (gift)
+        }
+      ]]></look>
+      <take type="script">
+        msg ("You are strong enough, but the tree is no nice, you decide to leave it be.")
+      </take>
+    </object>
+    <object name="gift">
+      <inherit name="editor_object" />
+      <alt type="stringlist">
+        <value>Christmas gift</value>
+        <value>Christmas present</value>
+      </alt>
+      <take />
+      <look>It's the gift you made for the {object:Pertex:food giver}.</look>
+      <inventoryverbs type="stringlist">
+        <value>Look at</value>
+        <value>Drop</value>
+        <value>Give</value>
+      </inventoryverbs>
+      <listalias>gift (object)</listalias>
+      <attr name="feature_usegive" type="boolean">true</attr>
+      <changedparent type="script">
+        if (game.pov = this) {
+          if (IsDefined("oldvalue")) {
+            OnEnterRoom (oldvalue)
+          }
+          else {
+            OnEnterRoom (null)
+          }
+          if (game.gridmap) {
+            MergePOVCoordinates
+          }
+        }
+        this.hasbeenmoved = true
+        firsttime {
+          game.score = game.score + 10
+          msg ("")
+          msg ("[Your score has increased by 10.]")
+        }
+      </changedparent>
+      <givesingle type="script">
+        if (game.pov.parent = your stable) {
+          invoke (ScriptDictionaryItem (Pertex.give, this.name))
+        }
+        else {
+          msg ("There's no one here.")
+        }
+      </givesingle>
+    </object>
+    <object name="snow1">
+      <inherit name="editor_object" />
+      <usedefaultprefix type="boolean">false</usedefaultprefix>
+      <prefix>some</prefix>
+      <look>It is everywhere!</look>
+      <alias>snow</alias>
+      <listalias>snow (object)</listalias>
+      <take type="script">
+        msg ("You eat a little snow.")
+      </take>
+    </object>
+    <exit alias="south" to="yard">
+      <inherit name="southdirection" />
+    </exit>
+  </object>
+  <command name="score_cmd">
+    <pattern>score</pattern>
+    <script>
+      SuppressTurnscripts
+      msg ("Your score is {game.score} of a possible 25 after {game.moves} turn{either not game.moves=1:s}.")
+    </script>
+  </command>
+  <function name="IntroF"><![CDATA[
+    SetPaneVisible ("panes", false)
+    SetPaneVisible ("location", false)
+    SetPaneVisible ("status", false)
+    play sound ("WEIHNA.WAV", false, false)
+    Pause (3)
+    PrintCentered ("<span class=\"title-splash\">\"Semmel's Day Out\"</span>")
+    PrintCentered ("<img class=\"semmel\" src=\"" + GetFileURL("semmel.png") + "\">")
+    Pause (3)
+    PrintCentered ("<br/><span class=\"tag-line\">An interactive Christmas adventure</span>")
+    Pause (3.5)
+    PrintCentered ("<br/><span class=\"by-line\">by K.V.</span><br/>")
+    Pause (3.5)
+    PrintCentered ("Press any key to begin...")
+    WaitForKeyPress
+    ClearScreen
+    SetPaneVisible ("panes", true)
+    SetPaneVisible ("location", true)
+    SetPaneVisible ("status", true)
+    game.pinnedstatusattributes = Split("score;moves")
+  ]]></function>
+</asl>
